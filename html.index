@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELVIN X BONNIE</title>
+
+<style>
+:root {
+ --bg:#080808;
+ --card:#151515;
+ --green:#c7ff5e;
+ --text:white;
+ --muted:#999;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;
+}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:20px 7%;border-bottom:1px solid #292929;
+ position:sticky;top:0;background:#080808ed;z-index:10;
+}
+.logo{font-weight:900;color:var(--green);font-size:22px}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--green)}
+.hero{
+ min-height:75vh;display:flex;align-items:center;
+ justify-content:center;text-align:center;padding:35px 20px;
+ background:radial-gradient(ellipse,#202a13 0%,#080808 65%);
+}
+.hero h1{
+ font-size:clamp(55px,12vw,115px);margin:0;
+ letter-spacing:-7px;
+}
+.green{color:var(--green)}
+.hero p{color:#aaa;font-size:17px}
+.tag{
+ display:inline-block;border:1px solid var(--green);
+ color:var(--green);padding:8px 14px;border-radius:30px;
+ font-size:12px;letter-spacing:2px;
+}
+.btn{
+ border:0;background:var(--green);color:#080808;
+ padding:13px 22px;border-radius:10px;font-weight:bold;
+ cursor:pointer;text-decoration:none;display:inline-block;
+ margin:7px;
+}
+.btn:hover{transform:translateY(-2px)}
+section{padding:65px 7%;max-width:1250px;margin:auto}
+h2{font-size:35px}
+.subtitle{color:var(--muted)}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+.card{
+ background:var(--card);border:1px solid #292929;
+ border-radius:16px;padding:23px;
+ transition:.2s;
+}
+.card:hover{border-color:var(--green);transform:translateY(-4px)}
+.card h3{color:var(--green);margin-top:0}
+.big{font-size:35px}
+.quote{font-size:20px;font-weight:bold}
+input,textarea{
+ width:100%;padding:12px;margin:7px 0;
+ background:#222;color:white;border:1px solid #444;
+ border-radius:8px;
+}
+textarea{min-height:85px}
+footer{text-align:center;padding:35px;color:#777;border-top:1px solid #222}
+#admin{display:none}
+.fact-actions{display:flex;gap:8px;margin-top:12px}
+.hidden{display:none}
+img.gallery-img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+@media(max-width:600px){
+ header{padding:15px;display:block}
+ nav{margin-top:15px;gap:12px}
+ .hero h1{letter-spacing:-4px}
+ section{padding:45px 18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">ELVIN X BONNIE.</div>
+ <nav>
+  <a href="#home">HEM</a>
+  <a href="#facts">FAKTA</a>
+  <a href="#hall">HALL OF FAME</a>
+  <a href="#quiz">QUIZ</a>
+  <a href="#gallery">GALLERI</a>
+  <a href="#admin">ADMIN</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <div>
+  <div class="tag">THE INTERNET LEGEND</div>
+  <h1>ELVIN <span class="green">X</span><br>BONNIE</h1>
+  <p>En hemsida med alldeles för mycket information.</p>
+  <p class="green">VARNING: HÖG NIVÅ AV KAOS.</p>
+  <a class="btn" href="#facts">UPPTÄCK MER ↓</a>
+ </div>
+</div>
+
+<section id="facts">
+ <h2>🧠 RANDOM <span class="green">FAKTA</span></h2>
+ <p class="subtitle">Viktig information som ingen bad om.</p>
+ <div class="grid" id="factList"></div>
+</section>
+
+<section id="hall">
+ <h2>🏆 HALL OF <span class="green">FAME</span></h2>
+ <div class="grid">
+  <div class="card">
+   <div class="big">🥇</div>
+   <h3>ELVIN</h3>
+   <p>Huvudpersonen i sitt eget universum.</p>
+  </div>
+  <div class="card">
+   <div class="big">💀</div>
+   <h3>KAOS-MÄSTAREN</h3>
+   <p>Ingen vet vad som händer härnäst.</p>
+  </div>
+  <div class="card">
+   <div class="big">👑</div>
+   <h3>LEGENDSTATUS</h3>
+   <p>En titel som inte går att förklara.</p>
+  </div>
+ </div>
+</section>
+
+<section id="quotes">
+ <h2>💬 CITAT & <span class="green">MEMES</span></h2>
+ <div class="card">
+  <p class="quote" id="quote">"Jag är inte problemet. Jag är hela uppdateringen."</p>
+  <button class="btn" onclick="newQuote()">NYTT CITAT 🔄</button>
+ </div>
+</section>
+
+<section id="quiz">
+ <h2>❓ ELVIN <span class="green">QUIZ</span></h2>
+ <div class="card">
+  <h3>Hur mycket vet du om Elvin?</h3>
+  <p id="question">Vem är huvudpersonen på den här hemsidan?</p>
+  <div id="answers"></div>
+  <p id="result"></p>
+  <button class="btn" onclick="nextQuestion()">NÄSTA FRÅGA</button>
+ </div>
+</section>
+
+<section id="gallery">
+ <h2>📸 BILD <span class="green">GALLERI</span></h2>
+ <p class="subtitle">Lägg till egna bilder genom adminpanelen.</p>
+ <div class="grid" id="galleryList"></div>
+</section>
+
+<section id="admin">
+ <h2>⚙️ ADMIN <span class="green">PANEL</span></h2>
+ <p class="subtitle">Endast för den som kan adminlösenordet.</p>
+ <div class="card" id="login">
+  <h3>Logga in</h3>
+  <input type="password" id="password" placeholder="Adminlösenord">
+  <button class="btn" onclick="login()">LOGGA IN</button>
+  <p id="loginMsg"></p>
+ </div>
+
+ <div class="card hidden" id="editor">
+  <h3>Lägg till fakta</h3>
+  <input id="factTitle" placeholder="Rubrik">
+  <textarea id="factText" placeholder="Skriv faktan här..."></textarea>
+  <button class="btn" onclick="addFact()">LÄGG TILL FAKTA</button>
+
+  <hr style="border-color:#333;margin:25px 0">
+
+  <h3>Lägg till bild</h3>
+  <input id="imageUrl" placeholder="Bildadress (URL)">
+  <input id="imageCaption" placeholder="Bildtext">
+  <button class="btn" onclick="addImage()">LÄGG TILL BILD</button>
+
+  <hr style="border-color:#333;margin:25px 0">
+
+  <h3>Ändra citat</h3>
+  <input id="newQuote" placeholder="Skriv nytt citat">
+  <button class="btn" onclick="saveQuote()">SPARA CITAT</button>
+  <button class="btn" onclick="logout()">LOGGA UT</button>
+  <p id="adminMsg"></p>
+ </div>
+</section>
+
+<footer>
+ <div class="logo">ELVIN X BONNIE</div>
+ <p>© 2026 – En hemsida för historieböckerna.</p>
+ <p>Skapad med alldeles för mycket energi.</p>
+</footer>
+
+<script>
+const KEY = "elvinBonnieData";
+
+const defaultData = {
+ facts:[
+  {title:"Huvudpersonen",text:"Elvin är huvudpersonen i denna mycket seriösa hemsida."},
+  {title:"Kaosnivå",text:"Svår att mäta med vanliga instrument."},
+  {title:"Legendstatus",text:"Diskuteras fortfarande av forskare."},
+  {title:"Specialitet",text:"Att göra en vanlig dag till ett äventyr."}
+ ],
+ images:[],
+ quote:"Jag är inte problemet. Jag är hela uppdateringen."
+};
+
+function getData(){
+ try {
+  return {...defaultData,...JSON.parse(localStorage.getItem(KEY)||"{}")};
+ } catch(e) { return {...defaultData}; }
+}
+let data=getData();
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+ render();
+}
+
+function render(){
+ document.getElementById("factList").innerHTML=data.facts.map((f,i)=>`
+  <div class="card">
+   <h3>${escapeHTML(f.title)}</h3>
+   <p>${escapeHTML(f.text)}</p>
+   ${document.getElementById("editor").classList.contains("hidden")?"":`<button class="btn" onclick="deleteFact(${i})">TA BORT</button>`}
+  </div>`).join("");
+
+ document.getElementById("galleryList").innerHTML=data.images.map((img,i)=>`
+  <div class="card">
+   <img class="gallery-img" src="${escapeHTML(img.url)}" alt="${escapeHTML(img.caption)}" onerror="this.style.display='none'">
+   <p>${escapeHTML(img.caption)}</p>
+   ${document.getElementById("editor").classList.contains("hidden")?"":`<button class="btn" onclick="deleteImage(${i})">TA BORT</button>`}
+  </div>`).join("") || '<p class="subtitle">Inga bilder ännu. Lägg till några i adminpanelen!</p>';
+
+ document.getElementById("quote").textContent='"'+data.quote+'"';
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function login(){
+ // Byt lösenordet här innan publicering.
+ const ADMIN_PASSWORD="bonnie123";
+ if(document.getElementById("password").value===ADMIN_PASSWORD){
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("editor").classList.remove("hidden");
+  render();
+ } else {
+  document.getElementById("loginMsg").textContent="Fel lösenord!";
+ }
+}
+
+function logout(){
+ document.getElementById("editor").classList.add("hidden");
+ document.getElementById("login").classList.remove("hidden");
+ document.getElementById("password").value="";
+ render();
+}
+
+function addFact(){
+ const title=document.getElementById("factTitle").value.trim();
+ const text=document.getElementById("factText").value.trim();
+ if(!title||!text)return alert("Fyll i båda fälten!");
+ data.facts.push({title,text});
+ document.getElementById("factTitle").value="";
+ document.getElementById("factText").value="";
+ save();
+ document.getElementById("adminMsg").textContent="Faktan är tillagd!";
+}
+
+function deleteFact(i){
+ if(confirm("Ta bort faktan?")){data.facts.splice(i,1);save();}
+}
+
+function addImage(){
+ const url=document.getElementById("imageUrl").value.trim();
+ const caption=document.getElementById("imageCaption").value.trim();
+ if(!url.startsWith("https://"))return alert("Använd en säker bildadress som börjar med https://");
+ data.images.push({url,caption});
+ document.getElementById("imageUrl").value="";
+ document.getElementById("imageCaption").value="";
+ save();
+}
+
+function deleteImage(i){
+ if(confirm("Ta bort bilden?")){data.images.splice(i,1);save();}
+}
+
+function saveQuote(){
+ const q=document.getElementById("newQuote").value.trim();
+ if(!q)return;
+ data.quote=q;
+ save();
+}
+
+function newQuote(){
+ const quotes=[
+  "Jag är inte problemet. Jag är hela uppdateringen.",
+  "Det här skulle aldrig hända i en dokumentär.",
+  "Historien skrivs av vinnarna. Och Elvin.",
+  "404: Normalitet hittades inte.",
+  "Jag kom, jag såg, jag skapade kaos."
+ ];
+ document.getElementById("quote").textContent='"'+quotes[Math.floor(Math.random()*quotes.length)]+'"';
+}
+
+const questions=[
+ {q:"Vem är huvudpersonen på hemsidan?",a:["Elvin","Batman","En potatis"],correct:0},
+ {q:"Vad är hemsidans kaosnivå?",a:["Låg","Extrem","Avstängd"],correct:1},
+ {q:"Vad heter hemsidan?",a:["Google","ELVIN X BONNIE","NASA"],correct:1}
+];
+let questionIndex=0;
+
+function nextQuestion(){
+ const q=questions[questionIndex];
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("answers").innerHTML=q.a.map((a,i)=>
+ `<button class="btn" onclick="answer(${i})">${a}</button>`).join("");
+ document.getElementById("result").textContent="";
+}
+
+function answer(i){
+ const q=questions[questionIndex];
+ document.getElementById("result").textContent=
+ i===q.correct?"🔥 RÄTT! Du kan din historia!":"💀 FEL! Försök igen.";
+ questionIndex=(questionIndex+1)%questions.length;
+}
+
+render();
+nextQuestion();
+</script>
+</body>
+</html>
